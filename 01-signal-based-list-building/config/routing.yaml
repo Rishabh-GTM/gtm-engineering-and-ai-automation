@@ -1,0 +1,19 @@
+# Routing and assignment. Reps are placeholders; real owner ids live in the CRM.
+territories:            # US regions by state
+  West: [AK, AZ, CA, CO, HI, ID, MT, NV, NM, OR, UT, WA, WY]
+  Central: [IA, IL, IN, KS, MI, MN, MO, ND, NE, OH, OK, SD, TX, WI, AR, LA]
+  East: [AL, CT, DC, DE, FL, GA, KY, MA, MD, ME, MS, NC, NH, NJ, NY, PA, RI, SC, TN, VA, VT, WV]
+segments:
+  local: {max_headcount: 50}
+  mid_market: {max_headcount: 1000}
+reps:
+  - {id: sdr_west_1, role: SDR, territories: [West], segments: [local, mid_market], capacity_per_day: 40}
+  - {id: sdr_central_1, role: SDR, territories: [Central], segments: [local, mid_market], capacity_per_day: 40}
+  - {id: sdr_east_1, role: SDR, territories: [East], segments: [local, mid_market], capacity_per_day: 40}
+  - {id: ae_1, role: AE, territories: [West, Central, East], segments: [mid_market], capacity_per_day: 15}
+fallback_owner: sdr_queue
+sla_minutes:            # speed-to-lead: time from signal to first rep touch
+  A: 15
+  B: 60
+  C: 240
+  inbound: 5

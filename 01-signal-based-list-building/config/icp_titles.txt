@@ -1,0 +1,60 @@
+# ICP titles, C-suite through Manager (owner-operated business decision-makers)
+# Ownership / C-suite
+Owner
+Co-Owner
+Founder
+Co-Founder
+CEO
+Chief Executive Officer
+President
+Managing Partner
+Managing Director
+Partner
+Principal
+Franchise Owner
+Business Owner
+Proprietor
+
+# Operations / General management
+COO
+Chief Operating Officer
+General Manager
+GM
+Operations Manager
+Director of Operations
+VP of Operations
+Vice President of Operations
+Practice Manager
+Office Manager
+Store Manager
+Branch Manager
+Regional Manager
+Area Manager
+Business Manager
+Clinic Manager
+Salon Manager
+Restaurant Manager
+Service Manager
+Facility Manager
+
+# Growth / Marketing / Sales
+CMO
+Chief Marketing Officer
+Marketing Manager
+Director of Marketing
+VP of Marketing
+Digital Marketing Manager
+Growth Manager
+Sales Manager
+Director of Sales
+VP of Sales
+Business Development Manager
+Customer Success Manager
+Client Success Manager
+
+# Admin / Finance decision path
+CFO
+Controller
+Finance Manager
+Administrative Manager
+Executive Assistant to CEO

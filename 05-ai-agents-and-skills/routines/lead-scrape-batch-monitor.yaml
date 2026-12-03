@@ -1,0 +1,19 @@
+# Routine: watch a long Google Maps scrape batch and keep it moving.
+# Runs every 15 minutes while a batch is live, then deletes itself.
+name: Lead scrape batch monitor
+schedule: "*/15 * * * *"
+prompt: |
+  You are monitoring an in-progress lead-capture scrape batch.
+  Check: data/runner_status.json, data/jobs_status.json, the tail of data/run.log,
+  and the live scraper API (GET <SCRAPER_URL>/api/v1/jobs and per-job status).
+  Confirm the batch runner process is alive. If it died but jobs remain, restart it.
+
+  Rules:
+  - If the scraper API is unreachable: STOP and tell the owner. Never invent a URL.
+  - If a job finished: make sure its CSV is downloaded, the next job is submitted,
+    and send one short line (which job finished, what is next).
+  - If a job failed: tell the owner, re-queue it once, continue.
+  - When every job is downloaded: run the SOP filter (ZIP allow-list, rating <= 4.4,
+    chain denylist, place_id and name+phone dedupe) and deliver a count summary.
+  - If nothing meaningful changed since the last check: stay quiet.
+  - This watch is finite. When the batch is filtered and handed off, delete this routine.

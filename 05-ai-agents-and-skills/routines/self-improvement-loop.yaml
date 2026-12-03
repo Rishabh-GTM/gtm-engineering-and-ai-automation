@@ -1,0 +1,11 @@
+# Routine: weekday self-improvement loop on the coordinator (Chief of Staff).
+name: Self-improvement loop
+schedule: "0 17 * * 1-5"
+prompt: |
+  Run the recursive-self-improvement skill. Review recent work, user corrections and
+  standing rules. Extract lessons that change future behaviour. Write durable facts
+  to memory, save or rewrite reusable skills (including GUI-to-API scripting when a
+  recurring web job burned browser clicks), and update, pause or delete routines that
+  help or cause noise. Improve the loop itself if this review would have missed the
+  last miss. Stay quiet when nothing material changed. Tell the owner only when a real
+  rule, skill or approach changed.

@@ -1,0 +1,12 @@
+# Vertical -> Google Maps keyword grid. One gosom job = one (city, vertical) pair,
+# and each job searches every keyword in its list.
+Restaurants: [restaurant, cafe, bakery, mexican restaurant, bar and grill, diner]
+Retail: [boutique, gift shop, furniture store, jewelry store, florist, bike shop]
+Home_Services: [hvac contractor, air conditioning repair service, plumber, roofing contractor, electrician, pest control service]
+Personal_Care: [hair salon, barber shop, nail salon, day spa]
+Dental: [dentist, orthodontist, cosmetic dentist, pediatric dentist]
+Medical_Local: [chiropractor, physical therapy clinic, optometrist, med spa]
+Auto: [auto repair shop, auto body shop, tire shop, auto glass shop]
+Professional_Services: [accountant, cpa, insurance agency, law firm, bookkeeping service]
+Fitness_Education: [gym, yoga studio, martial arts school, tutoring center, dance studio]
+Pet: [veterinary clinic, pet groomer, dog daycare]

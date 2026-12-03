@@ -1,0 +1,13 @@
+[project]
+name = "outbound-crm-automation"
+version = "1.0.0"
+description = "Compliance-gated outbound: Instantly, HeyReach, opt-in SMS, reply routing and CRM logging"
+authors = [{ name = "Rishabh Dhaila" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

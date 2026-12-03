@@ -1,0 +1,30 @@
+# Three self-hosted gosom/google-maps-scraper workers.
+# The parallel runner fans jobs out across ports 8080, 8081 and 8082.
+# Each worker keeps its own job database and CSV results under ./gmapsdata/<n>.
+x-scraper: &scraper
+  image: gosom/google-maps-scraper:latest
+  restart: unless-stopped
+  command: ["-data-folder", "/gmapsdata"]
+
+services:
+  scraper-1:
+    <<: *scraper
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - gmaps-playwright-cache:/opt
+      - ./gmapsdata/1:/gmapsdata
+  scraper-2:
+    <<: *scraper
+    ports: ["127.0.0.1:8081:8080"]
+    volumes:
+      - gmaps-playwright-cache:/opt
+      - ./gmapsdata/2:/gmapsdata
+  scraper-3:
+    <<: *scraper
+    ports: ["127.0.0.1:8082:8080"]
+    volumes:
+      - gmaps-playwright-cache:/opt
+      - ./gmapsdata/3:/gmapsdata
+
+volumes:
+  gmaps-playwright-cache:

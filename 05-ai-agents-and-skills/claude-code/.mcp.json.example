@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "seo-audit": {
+      "command": "npx",
+      "args": ["-y", "<seo-audit-mcp-package>"],
+      "env": { "SEO_AUDIT_API_KEY": "${SEO_AUDIT_API_KEY}" }
+    },
+    "ai-visibility": {
+      "command": "npx",
+      "args": ["-y", "<ai-visibility-mcp-package>"],
+      "env": { "AI_VISIBILITY_API_KEY": "${AI_VISIBILITY_API_KEY}" }
+    }
+  }
+}

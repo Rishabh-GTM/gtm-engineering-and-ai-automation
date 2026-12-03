@@ -1,0 +1,13 @@
+[project]
+name = "signal-based-list-building"
+version = "1.0.0"
+description = "GTM signal router: Clay/n8n/Zapier webhooks, fit + intent scoring, SLA routing to Salesforce/HubSpot"
+authors = [{ name = "Rishabh Dhaila" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

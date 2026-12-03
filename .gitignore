@@ -1,0 +1,38 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Data never goes in these repos
+data/
+raw/
+out/
+exports/
+*.csv
+*.tsv
+*.xlsx
+*.jsonl
+
+# Runtime state
+*.db
+*.sqlite
+ledger.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

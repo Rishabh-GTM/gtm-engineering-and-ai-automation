@@ -1,0 +1,5 @@
+# Search centres for the job grid. One entry per city; radius overrides job_defaults.
+# Town-level runs used 5-7 km circles; metro runs used 15 km circles around each principal city.
+places:
+  - {city: City A, metro: Metro A, lat: 0.0, lon: 0.0, radius_m: 15000}
+  - {city: City B, metro: Metro A, lat: 0.0, lon: 0.0, radius_m: 15000}

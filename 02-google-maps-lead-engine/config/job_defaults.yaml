@@ -1,0 +1,9 @@
+# gosom job settings from my SOP. Every job uses the same settings so batches compare cleanly.
+lang: en
+zoom: 14
+fast_mode: false      # full place pages, not the fast list view
+email: true           # visit each website and pull a public contact email
+depth: 10             # scroll depth per keyword (I used 20 for small towns, 10 for big metros)
+radius_m: 15000       # metro jobs; town jobs used 5000-7000
+max_time_s: 600       # per job; town jobs ran up to 2700
+proxies: []

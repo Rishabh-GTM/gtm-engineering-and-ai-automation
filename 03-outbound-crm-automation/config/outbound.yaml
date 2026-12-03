@@ -1,0 +1,24 @@
+# Outbound guardrails. The code refuses to enqueue anything that breaks these.
+audience_country: US
+email:
+  send_days: [Mon, Tue, Wed, Thu, Fri]
+  send_window_local: ["09:00", "17:00"]     # recipient's local time
+  per_mailbox_daily_cap: 10                 # new-domain warm pace; raise only after placement tests pass
+  require_verified_email: true              # verifier status must be valid
+  require_unsubscribe: true
+  require_postal_address: true
+  max_links: 1
+  signature: plain_text_no_links_no_images
+linkedin:                                   # conservative defaults; tune per sender account
+  daily_invites_per_account: 20
+  weekly_invites_per_account: 100
+  stop_on_checkpoint: true                  # a LinkedIn security checkpoint pauses the account
+sms:
+  consent_required: true                    # never text a scraped or cold number
+  quiet_hours_local: ["09:00", "19:00"]
+  keywords: {opt_in: [YES, START], opt_out: [STOP, UNSUBSCRIBE, CANCEL, END, QUIT], help: [HELP]}
+direct_mail:
+  hold_before_payment: true                 # proof approved by a human before the print order
+approvals:
+  list_to_campaign: human                   # a person approves every list before it is loaded
+  first_send: human

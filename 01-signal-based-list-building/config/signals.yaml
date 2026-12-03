@@ -1,0 +1,48 @@
+# Signal catalog. Each signal type has:
+#   weight     points added to the intent score when the signal fires
+#   half_life  days until the signal is worth half its weight (intent decays)
+#   sources    where it is captured
+#   play       what a rep does when it fires (see docs/signal-playbook.md)
+# Signals that stop predicting meetings get retired here, not silently ignored.
+signals:
+  intent_spike:
+    weight: 30
+    half_life_days: 7
+    sources: [clay_intent_column, website_visits_webhook]
+    play: intent_followup
+  job_change:
+    weight: 25
+    half_life_days: 30
+    sources: [clay_job_change, linkedin]
+    play: new_decision_maker
+  hiring:
+    weight: 20
+    half_life_days: 21
+    sources: [clay_job_postings, careers_page_monitor]
+    play: hiring_signal
+  funding_news:
+    weight: 20
+    half_life_days: 30
+    sources: [clay_news, news_webhook]
+    play: funding_or_news
+  web_engagement:
+    weight: 15
+    half_life_days: 5
+    sources: [website_form, scanner_lead_magnet, email_click]
+    play: engaged_visitor
+  technographic_change:
+    weight: 15
+    half_life_days: 45
+    sources: [clay_tech_stack]
+    play: stack_change
+  review_reputation_gap:
+    weight: 10
+    half_life_days: 60
+    sources: [google_maps_scrape]
+    play: reputation_gap
+  lapsed_opportunity_reengaged:
+    weight: 25
+    half_life_days: 10
+    sources: [crm_activity_webhook]
+    play: reopen_opportunity
+retired: []

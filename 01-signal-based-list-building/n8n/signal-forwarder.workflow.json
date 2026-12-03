@@ -1,0 +1,47 @@
+{
+  "name": "GTM signal forwarder (sign + post to router)",
+  "nodes": [
+    {
+      "parameters": {"httpMethod": "POST", "path": "gtm-signal", "responseMode": "onReceived"},
+      "name": "Signal in",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst out = [];\nfor (const item of $input.all()) {\n  const b = item.json.body || item.json;\n  const payload = {\n    id: b.id || `${b.source||'n8n'}:${b.type}:${b.domain}:${new Date().toISOString().slice(0,10)}`,\n    signal: b.type || b.signal,\n    domain: b.domain || b.website || b.email,\n    company_name: b.company_name || '',\n    state: b.state || '',\n    occurred_at: b.occurred_at || new Date().toISOString(),\n    detail: b.detail || {}\n  };\n  const raw = JSON.stringify(payload);\n  const sig = crypto.createHmac('sha256', $env.WEBHOOK_SECRET).update(raw).digest('hex');\n  out.push({ json: { raw, sig } });\n}\nreturn out;"
+      },
+      "name": "Normalise + HMAC",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.SIGNAL_ROUTER_URL}}/webhooks/signal",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [
+          {"name": "x-signature", "value": "={{$json.sig}}"},
+          {"name": "x-source", "value": "n8n"},
+          {"name": "content-type", "value": "application/json"}
+        ]},
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{$json.raw}}",
+        "options": {"timeout": 15000, "retry": {"maxTries": 3}}
+      },
+      "name": "Post to router",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [680, 300]
+    }
+  ],
+  "connections": {
+    "Signal in": {"main": [[{"node": "Normalise + HMAC", "type": "main", "index": 0}]]},
+    "Normalise + HMAC": {"main": [[{"node": "Post to router", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"}
+}

@@ -1,0 +1,10 @@
+[project]
+name = "ai-visibility-check"
+version = "1.0.0"
+description = "Free AI visibility check lead magnet: FastAPI scan, Apps Script Sheet + Gmail capture, spam guard"
+authors = [{ name = "Rishabh Dhaila" }]
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

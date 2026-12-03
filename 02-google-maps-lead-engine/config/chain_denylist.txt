@@ -1,0 +1,172 @@
+# National chains and franchises. Owner-operated local businesses only.
+# Short tokens (4 chars or fewer) are matched on word boundaries so "arco" does not hit "...carcomobile".
+mcdonald's
+starbucks
+subway
+taco bell
+chipotle
+panera
+domino's
+pizza hut
+kfc
+wendy's
+jack in the box
+in-n-out
+chick-fil-a
+whataburger
+sonic drive-in
+raising cane
+popeyes
+dairy queen
+wingstop
+jersey mike's
+jimmy john's
+firehouse subs
+el pollo loco
+panda express
+qdoba
+five guys
+shake shack
+dunkin
+krispy kreme
+dutch bros
+peet's
+olive garden
+red lobster
+texas roadhouse
+cheesecake factory
+applebee
+chili's
+outback
+red robin
+buffalo wild wings
+ihop
+denny's
+waffle house
+cracker barrel
+home depot
+lowe's
+costco
+walmart
+target
+best buy
+safeway
+kroger
+whole foods
+trader joe's
+aldi
+cvs
+walgreens
+dollar tree
+dollar general
+family dollar
+7-eleven
+circle k
+chevron
+shell gas
+exxon
+valero
+arco
+at&t
+verizon
+t-mobile
+cricket wireless
+autozone
+o'reilly
+advance auto
+napa auto
+pep boys
+jiffy lube
+valvoline
+meineke
+midas
+firestone
+discount tire
+goodyear
+safelite
+maaco
+caliber collision
+enterprise rent-a-car
+hertz
+avis
+u-haul
+aspen dental
+western dental
+heartland dental
+great clips
+supercuts
+sport clips
+fantastic sams
+european wax center
+massage envy
+hand & stone
+drybar
+vca
+banfield
+bluepearl
+petsmart
+petco
+planet fitness
+la fitness
+24 hour fitness
+anytime fitness
+crunch fitness
+orangetheory
+f45
+club pilates
+pure barre
+kumon
+mathnasium
+sylvan
+kindercare
+the ups store
+fedex
+h&r block
+jackson hewitt
+liberty tax
+state farm
+allstate
+farmers insurance
+geico
+edward jones
+keller williams
+re/max
+coldwell banker
+century 21
+kaiser permanente
+minuteclinic
+concentra
+roto-rooter
+mr. rooter
+one hour heating
+service experts
+mister sparky
+benjamin franklin plumbing
+terminix
+orkin
+molly maid
+merry maids
+two men and a truck
+tj maxx
+marshalls
+homegoods
+ross dress
+kohl's
+macy's
+ulta
+sephora
+bath & body works
+hobby lobby
+michaels
+mattress firm
+rooms to go
+ashley homestore
+kay jewelers
+zales
+foot locker
+gamestop
+staples
+office depot
+tesla
+sunrun
+sunpower

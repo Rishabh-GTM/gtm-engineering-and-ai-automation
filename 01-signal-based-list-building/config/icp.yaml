@@ -1,0 +1,24 @@
+# Fit score (0-100). Firmographic + technographic + persona. US only.
+country: US
+weights:
+  vertical: 25
+  headcount: 20
+  geography: 15
+  persona: 20
+  technographic: 10
+  reputation: 10
+verticals:
+  core: [SaaS, Cybersecurity, Staffing & Recruiting, Marketing Agency, Medical, Pharmaceuticals, Manufacturing, Low-code / No-code]
+  local: [Restaurants, Retail, Home Services, Dental, Health & Wellness, Personal Care, Auto, Professional Services, Fitness & Education, Pet]
+headcount:
+  sweet_spot: [2, 50]        # owner-operated local businesses
+  acceptable: [1, 500]
+persona_titles_file: icp_titles.txt   # C-suite through Manager
+technographic:
+  positive: [no_crm_detected, basic_website_builder, no_review_tool]
+reputation:
+  target_max_rating: 4.4
+tiers:                       # combined fit + intent -> tier
+  A: 75
+  B: 55
+  C: 35
