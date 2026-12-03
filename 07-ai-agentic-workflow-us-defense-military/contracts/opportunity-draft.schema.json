@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/contracts/opportunity-draft.schema.json",
+  "title": "Opportunity Draft (Doc-Extraction agent output)",
+  "description": "25 fixed string fields + NSN Part Number Extract + evidenceMap + summary. A field with no evidence in the source is an empty string, never N/A or a placeholder.",
+  "type": "object",
+  "required": [
+    "Business Unit",
+    "Client",
+    "Bidding Company",
+    "Contact",
+    "Parts Estimation",
+    "Part Number",
+    "Description",
+    "Opportunity Description",
+    "Quantity",
+    "Proj. Due Date",
+    "Proj. Due Time",
+    "Est. REV ($)",
+    "Est. GP ($)",
+    "Project Length",
+    "B&P Hours",
+    "One Time",
+    "Programmatic",
+    "Proposal Required",
+    "Bid Before",
+    "Won Before",
+    "RFQ Number",
+    "Strategic Factor",
+    "Risk Factor",
+    "Why?",
+    "Opportunity Notes",
+    "NSN Part Number Extract"
+  ],
+  "properties": {
+    "Business Unit": {
+      "type": "string"
+    },
+    "Client": {
+      "type": "string"
+    },
+    "Bidding Company": {
+      "type": "string"
+    },
+    "Contact": {
+      "type": "string"
+    },
+    "Parts Estimation": {
+      "type": "string"
+    },
+    "Part Number": {
+      "type": "string"
+    },
+    "Description": {
+      "type": "string"
+    },
+    "Opportunity Description": {
+      "type": "string"
+    },
+    "Quantity": {
+      "type": "string"
+    },
+    "Proj. Due Date": {
+      "type": "string"
+    },
+    "Proj. Due Time": {
+      "type": "string"
+    },
+    "Est. REV ($)": {
+      "type": "string"
+    },
+    "Est. GP ($)": {
+      "type": "string"
+    },
+    "Project Length": {
+      "type": "string"
+    },
+    "B&P Hours": {
+      "type": "string"
+    },
+    "One Time": {
+      "type": "string"
+    },
+    "Programmatic": {
+      "type": "string"
+    },
+    "Proposal Required": {
+      "type": "string"
+    },
+    "Bid Before": {
+      "type": "string"
+    },
+    "Won Before": {
+      "type": "string"
+    },
+    "RFQ Number": {
+      "type": "string"
+    },
+    "Strategic Factor": {
+      "type": "string"
+    },
+    "Risk Factor": {
+      "type": "string"
+    },
+    "Why?": {
+      "type": "string"
+    },
+    "Opportunity Notes": {
+      "type": "string"
+    },
+    "NSN Part Number Extract": {
+      "type": "object",
+      "required": [
+        "nsn_part_number_pairs"
+      ],
+      "properties": {
+        "nsn_part_number_pairs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "nsn",
+              "part_number",
+              "quantity"
+            ],
+            "properties": {
+              "nsn": {
+                "type": "string",
+                "description": "NSN = FSC + NIIN, e.g. 0000-00-000-0001"
+              },
+              "part_number": {
+                "type": "string",
+                "description": "Leading 'PN:' is stripped by the backend"
+              },
+              "quantity": {
+                "type": "string",
+                "description": "Empty string when the row has no quantity"
+              }
+            }
+          }
+        },
+        "nsns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "part_numbers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidenceMap": {
+      "type": "object",
+      "description": "field -> filename / sheet / cell / page / email header",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "x-fieldCount": 25
+}

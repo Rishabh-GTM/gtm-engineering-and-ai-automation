@@ -1,0 +1,80 @@
+# AI Agentic Workflow (US Defense and Military) - full local prototype, EXAMPLE data only.
+#   docker compose up --build        -> Workbench http://localhost:5173 · API docs http://localhost:8000/docs
+#   make demo                        -> scripted end-to-end run against this stack
+# Local-demo credentials only (dev-*-key, gatea/gatea). Change every value outside a laptop.
+name: gate-a-ai-agentic-workflow
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: gatea
+      POSTGRES_PASSWORD: gatea
+      POSTGRES_DB: gatea
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/docker/init-test-db.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gatea -d gatea"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:                       # FastAPI workflow engine + Postgres SKIP LOCKED job queue (never calls an LLM)
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://gatea:gatea@postgres:5432/gatea
+      FRONTEND_API_KEY: dev-frontend-key
+      WORKER_API_KEY: dev-worker-key
+      PUBLIC_BASE_URL: http://api:8000
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      STORAGE_DIR: /srv/storage
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  mock-mcp:                  # Stand-in for the Client MCP server (EXAMPLE facts, same tool names and shapes)
+    build: ./backend
+    command: ["uvicorn", "mock_mcp.server:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      MOCK_MCP_PUBLIC_URL: http://mock-mcp:8001
+      MOCK_MCP_BUILD_SECONDS: "3"
+    ports: ["8001:8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  worker:                    # Reference AI agent worker: claims jobs, calls the MCP, posts validated JSON back
+    build: ./backend
+    command: ["python", "-m", "worker.agent_worker"]
+    environment:
+      API_URL: http://api:8000
+      MCP_URL: http://mock-mcp:8001
+      WORKER_API_KEY: dev-worker-key
+      WORKER_ID: cursor-ai-agent-1
+      POLL_SECONDS: "2"
+    depends_on:
+      api: { condition: service_healthy }
+      mock-mcp: { condition: service_healthy }
+    restart: unless-stopped
+
+  frontend:                  # React + Vite + Tailwind Operator Workbench (static build served by nginx)
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+        VITE_FRONTEND_API_KEY: dev-frontend-key
+    ports: ["5173:5173"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  pgdata:

@@ -1,0 +1,18 @@
+*** EXAMPLE DATA - NOT A REAL SOLICITATION ***
+Client Requirement / Demand Request: REQ-US-DEF-2026-EXAMPLE
+Issued by: Example Defense Client (US Defense & Military procurement office - fictional)
+Contracting contact: buyer@example.com
+Request type: Request for Quotation (RFQ), firm-fixed-price, one-time buy
+Set-aside: Small Business
+Quotes due: 2026-12-04 14:00 ET
+Delivery: 120 days after receipt of order (ARO)
+
+Line  NSN                Part Number     Description                       Qty  UoM
+0001  0000-00-000-0001   PN: EX-76001-A  ADAPTER, TEST (EXAMPLE)           5    EA
+0002  0000-00-000-0002   PN: EX-76002-B  ADAPTER, TEST KIT (EXAMPLE)       5    EA
+0003  0000-00-000-0003   PN: EX-11402-C  WEIGHT, BALANCE (EXAMPLE)         10   EA
+
+Notes:
+- Source inspection required. Certificate of Conformance with each shipment.
+- Export-controlled technical data is NOT included in this example package.
+*** EXAMPLE DATA - NOT A REAL SOLICITATION ***

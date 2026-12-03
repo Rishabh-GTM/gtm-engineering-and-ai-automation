@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/contracts/digital-prospectus.schema.json",
+  "title": "Digital Prospectus (23 top-level keys)",
+  "description": "Built and scored by the Client MCP server; the AI agent writes only recommendedAction, rationale, signals and humanReviewQuestions. Business rules not expressible in JSON Schema (opening phrase vs. 75% coverage, one + and one - per signal source) are enforced by contracts/validate.py and backend/app/schemas.py.",
+  "type": "object",
+  "required": [
+    "overallScore",
+    "band",
+    "confidence",
+    "calculationMethod",
+    "evidenceStatus",
+    "recommendedAction",
+    "rationale",
+    "signals",
+    "metricsUsed",
+    "metricsExcludedAsUnavailable",
+    "knownSources",
+    "newSources",
+    "kpiSnapshot",
+    "supplierOverview",
+    "supplierPerformance",
+    "scoredSuppliers",
+    "nsnScores",
+    "topPartsByValue",
+    "winVsBid",
+    "dataGaps",
+    "humanReviewQuestions",
+    "programId",
+    "digitalProspect"
+  ],
+  "x-topLevelKeyCount": 23,
+  "properties": {
+    "overallScore": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "band": {
+      "type": "string",
+      "examples": [
+        "Pursue",
+        "Partial",
+        "Weak"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "High",
+        "Medium",
+        "Low"
+      ]
+    },
+    "calculationMethod": {
+      "type": "string"
+    },
+    "evidenceStatus": {
+      "type": "string"
+    },
+    "recommendedAction": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 399,
+      "pattern": "^(Proceed to Gate A\\.|More research is needed before Gate A\\.)"
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signals": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "direction",
+          "source",
+          "quote"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "direction": {
+            "enum": [
+              "+",
+              "-"
+            ]
+          },
+          "source": {
+            "enum": [
+              "Sourceability",
+              "Supplier / quote / PO",
+              "Evidence"
+            ]
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 139
+          }
+        }
+      }
+    },
+    "metricsUsed": {
+      "type": "object",
+      "required": [
+        "evidenceCoveragePercentage"
+      ],
+      "properties": {
+        "evidenceCoveragePercentage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "metricsExcludedAsUnavailable": {
+      "type": "array"
+    },
+    "knownSources": {
+      "type": "object"
+    },
+    "newSources": {
+      "type": "object"
+    },
+    "kpiSnapshot": {
+      "type": "object"
+    },
+    "supplierOverview": {
+      "type": "object"
+    },
+    "supplierPerformance": {
+      "type": "object"
+    },
+    "scoredSuppliers": {
+      "type": "array"
+    },
+    "nsnScores": {
+      "type": "array"
+    },
+    "topPartsByValue": {
+      "type": "object"
+    },
+    "winVsBid": {
+      "type": "object"
+    },
+    "dataGaps": {
+      "type": "array"
+    },
+    "humanReviewQuestions": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "programId": {
+      "type": [
+        "string",
+        "integer",
+        "null"
+      ]
+    },
+    "digitalProspect": {
+      "type": "object",
+      "required": [
+        "humanReviewQuestions"
+      ],
+      "properties": {
+        "humanReviewQuestions": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

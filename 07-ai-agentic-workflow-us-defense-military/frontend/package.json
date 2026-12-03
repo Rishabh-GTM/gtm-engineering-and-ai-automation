@@ -1,0 +1,25 @@
+{
+  "name": "gate-a-operator-workbench",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Gate A Intake & Prospectus Operator Workbench + Suppliers on Bench (AI Agentic Workflow, US Defense & Military). EXAMPLE data only.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 5173",
+    "demo": "VITE_MOCK=1 vite"
+  },
+  "dependencies": {
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^5.4.11"
+  }
+}

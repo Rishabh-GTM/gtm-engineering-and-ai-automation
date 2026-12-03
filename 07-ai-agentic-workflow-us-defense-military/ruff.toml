@@ -1,0 +1,13 @@
+# Lint config for the backend, mock MCP, worker and contract scripts (make lint)
+line-length = 140
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "B"]
+# B008: FastAPI Depends()/File() defaults are idiomatic. E741: short loop names in SQL row helpers.
+ignore = ["B008", "E741"]
+
+[lint.per-file-ignores]
+# Compact test style; the 991 narrative templates stay one sentence per line, matching the agent instructions.
+"backend/tests/*" = ["E702", "E742"]
+"backend/worker/agent_worker.py" = ["E501"]

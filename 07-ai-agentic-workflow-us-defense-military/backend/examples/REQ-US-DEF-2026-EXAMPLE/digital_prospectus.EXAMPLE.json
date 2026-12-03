@@ -1,0 +1,369 @@
+{
+  "overallScore": 93.33,
+  "band": "Pursue",
+  "confidence": "High",
+  "calculationMethod": "Verified evidence count / total line items x 100",
+  "evidenceStatus": "100% verified",
+  "recommendedAction": "Proceed to Gate A. 3 known-source vs 0 new-source NSNs; 4 of 5 known suppliers active; 2 quote-matched and 3 purchase-history NSNs; estimated revenue $48,750; 1 NSNs missing quotes.",
+  "rationale": "Proceed to Gate A because evidence coverage is 100% with 3 verified line items: 3 known-source and 0 new-source NSNs, 4 of 5 known suppliers active, 2 quote-matched NSNs and 3 with purchase history, estimated revenue $48,750, and 1 NSNs still missing quotes.",
+  "signals": [
+    {
+      "direction": "+",
+      "source": "Sourceability",
+      "quote": "3 NSNs already have a known source on file for this opportunity."
+    },
+    {
+      "direction": "-",
+      "source": "Sourceability",
+      "quote": "0 NSNs need a new source; no fresh sourcing gap in this pack."
+    },
+    {
+      "direction": "+",
+      "source": "Supplier / quote / PO",
+      "quote": "3 NSNs show purchase history; quote or purchase evidence exists for all."
+    },
+    {
+      "direction": "-",
+      "source": "Supplier / quote / PO",
+      "quote": "2 NSNs are quote-matched; 1 NSNs have no quote on file."
+    },
+    {
+      "direction": "+",
+      "source": "Evidence",
+      "quote": "Evidence coverage is 100% with 3 verified line items in this pack."
+    },
+    {
+      "direction": "-",
+      "source": "Evidence",
+      "quote": "1 unverified-quote gaps remain; sole-source risk count is 0."
+    }
+  ],
+  "metricsUsed": {
+    "evidenceCoveragePercentage": 100,
+    "verifiedLineItems": 3,
+    "totalLineItems": 3,
+    "knownSourceNsnCount": 3,
+    "newSourceNsnCount": 0,
+    "quoteMatchedNsnCount": 2,
+    "purchaseHistoryNsnCount": 3,
+    "noQuoteNsnCount": 1,
+    "missingQuoteNsnCount": 1,
+    "soleSourceNsnCount": 0,
+    "activeSuppliers": 4,
+    "knownSuppliers": 5,
+    "estimatedRevenue": 48750,
+    "estimatedGrossProfit": 9750,
+    "bpHours": 6,
+    "strategicFactor": 7
+  },
+  "metricsExcludedAsUnavailable": [],
+  "knownSources": {
+    "count": 3,
+    "sources": [
+      {
+        "supplierId": "EX-S1",
+        "name": "Example Aero Parts Co",
+        "cage": "0EXMP",
+        "status": "Active",
+        "matchedNsns": [
+          "0000-00-000-0001",
+          "0000-00-000-0002"
+        ],
+        "poCount": 5
+      },
+      {
+        "supplierId": "EX-S2",
+        "name": "Example Defense Supply LLC",
+        "cage": "0EXM2",
+        "status": "Active",
+        "matchedNsns": [
+          "0000-00-000-0003"
+        ],
+        "poCount": 3
+      },
+      {
+        "supplierId": "EX-S3",
+        "name": "Example Precision Machining",
+        "cage": "0EXM3",
+        "status": "Active",
+        "matchedNsns": [
+          "0000-00-000-0002"
+        ],
+        "poCount": 1
+      },
+      {
+        "supplierId": "EX-S4",
+        "name": "Example Ordnance Components",
+        "cage": "0EXM4",
+        "status": "Active",
+        "matchedNsns": [
+          "0000-00-000-0003"
+        ],
+        "poCount": 0
+      },
+      {
+        "supplierId": "EX-S5",
+        "name": "Example Legacy Fabrication",
+        "cage": "0EXM5",
+        "status": "Inactive",
+        "matchedNsns": [
+          "0000-00-000-0001"
+        ],
+        "poCount": 0
+      }
+    ]
+  },
+  "newSources": {
+    "count": 0,
+    "sources": []
+  },
+  "kpiSnapshot": {
+    "lineItems": [
+      {
+        "nsn": "0000-00-000-0001",
+        "partNumber": "EX-76001-A",
+        "quantity": 5,
+        "estimatedUnitPrice": 3250,
+        "estimatedRevenue": 16250,
+        "verified": true,
+        "assemblies": []
+      },
+      {
+        "nsn": "0000-00-000-0002",
+        "partNumber": "EX-76002-B",
+        "quantity": 5,
+        "estimatedUnitPrice": 3750,
+        "estimatedRevenue": 18750,
+        "verified": true,
+        "assemblies": []
+      },
+      {
+        "nsn": "0000-00-000-0003",
+        "partNumber": "EX-11402-C",
+        "quantity": 10,
+        "estimatedUnitPrice": 1375,
+        "estimatedRevenue": 13750,
+        "verified": true,
+        "assemblies": []
+      }
+    ],
+    "totalEstimatedRevenue": 48750,
+    "totalEstimatedGrossProfit": 9750
+  },
+  "supplierOverview": {
+    "activeSuppliers": 4,
+    "knownSuppliers": 5,
+    "sources": [
+      {
+        "supplierId": "EX-S1",
+        "name": "Example Aero Parts Co",
+        "cage": "0EXMP",
+        "status": "Active"
+      },
+      {
+        "supplierId": "EX-S2",
+        "name": "Example Defense Supply LLC",
+        "cage": "0EXM2",
+        "status": "Active"
+      },
+      {
+        "supplierId": "EX-S3",
+        "name": "Example Precision Machining",
+        "cage": "0EXM3",
+        "status": "Active"
+      },
+      {
+        "supplierId": "EX-S4",
+        "name": "Example Ordnance Components",
+        "cage": "0EXM4",
+        "status": "Active"
+      },
+      {
+        "supplierId": "EX-S5",
+        "name": "Example Legacy Fabrication",
+        "cage": "0EXM5",
+        "status": "Inactive"
+      }
+    ],
+    "topSuppliers": [
+      {
+        "supplierId": "EX-S1",
+        "name": "Example Aero Parts Co",
+        "cage": "0EXMP",
+        "score": 94.0
+      },
+      {
+        "supplierId": "EX-S2",
+        "name": "Example Defense Supply LLC",
+        "cage": "0EXM2",
+        "score": 81.5
+      },
+      {
+        "supplierId": "EX-S3",
+        "name": "Example Precision Machining",
+        "cage": "0EXM3",
+        "score": 66.0
+      }
+    ]
+  },
+  "supplierPerformance": {
+    "label": "Strong",
+    "averageOnTimeDeliveryPct": 85.5,
+    "suppliersWithDeliveryData": 3
+  },
+  "scoredSuppliers": [
+    {
+      "supplierId": "EX-S1",
+      "name": "Example Aero Parts Co",
+      "cage": "0EXMP",
+      "status": "Active",
+      "matchedNsns": [
+        "0000-00-000-0001",
+        "0000-00-000-0002"
+      ],
+      "poCount": 5,
+      "quoteCount": 2,
+      "onTimeDeliveryPct": 96.5,
+      "termCode": "30",
+      "score": 94.0
+    },
+    {
+      "supplierId": "EX-S2",
+      "name": "Example Defense Supply LLC",
+      "cage": "0EXM2",
+      "status": "Active",
+      "matchedNsns": [
+        "0000-00-000-0003"
+      ],
+      "poCount": 3,
+      "quoteCount": 0,
+      "onTimeDeliveryPct": 88.0,
+      "termCode": "45",
+      "score": 81.5
+    },
+    {
+      "supplierId": "EX-S3",
+      "name": "Example Precision Machining",
+      "cage": "0EXM3",
+      "status": "Active",
+      "matchedNsns": [
+        "0000-00-000-0002"
+      ],
+      "poCount": 1,
+      "quoteCount": 1,
+      "onTimeDeliveryPct": 72.0,
+      "termCode": null,
+      "score": 66.0
+    },
+    {
+      "supplierId": "EX-S4",
+      "name": "Example Ordnance Components",
+      "cage": "0EXM4",
+      "status": "Active",
+      "matchedNsns": [
+        "0000-00-000-0003"
+      ],
+      "poCount": 0,
+      "quoteCount": 0,
+      "onTimeDeliveryPct": null,
+      "termCode": null,
+      "score": 52.0
+    },
+    {
+      "supplierId": "EX-S5",
+      "name": "Example Legacy Fabrication",
+      "cage": "0EXM5",
+      "status": "Inactive",
+      "matchedNsns": [
+        "0000-00-000-0001"
+      ],
+      "poCount": 0,
+      "quoteCount": 0,
+      "onTimeDeliveryPct": null,
+      "termCode": null,
+      "score": 20.0
+    }
+  ],
+  "nsnScores": [
+    {
+      "nsn": "0000-00-000-0001",
+      "score": 95,
+      "knownSource": true,
+      "quoteMatched": true,
+      "purchaseHistory": true,
+      "soleSource": false
+    },
+    {
+      "nsn": "0000-00-000-0002",
+      "score": 95,
+      "knownSource": true,
+      "quoteMatched": true,
+      "purchaseHistory": true,
+      "soleSource": false
+    },
+    {
+      "nsn": "0000-00-000-0003",
+      "score": 87.5,
+      "knownSource": true,
+      "quoteMatched": false,
+      "purchaseHistory": true,
+      "soleSource": false
+    }
+  ],
+  "topPartsByValue": {
+    "items": [
+      {
+        "nsn": "0000-00-000-0002",
+        "partNumber": "EX-76002-B",
+        "estimatedRevenue": 18750
+      },
+      {
+        "nsn": "0000-00-000-0001",
+        "partNumber": "EX-76001-A",
+        "estimatedRevenue": 16250
+      },
+      {
+        "nsn": "0000-00-000-0003",
+        "partNumber": "EX-11402-C",
+        "estimatedRevenue": 13750
+      }
+    ]
+  },
+  "winVsBid": {
+    "bids": 4,
+    "wins": 3,
+    "winRatePct": 75.0
+  },
+  "dataGaps": [],
+  "humanReviewQuestions": [
+    "Is Strategic Factor 7 justified for this Pursue-band opportunity?",
+    "Is supplier risk acceptable with 4 of 5 suppliers active and 100% evidence coverage?",
+    "Are revenue $48,750 and GP $9,750 assumptions still valid?",
+    "Are B&P hours 6 aligned with expected return on $48,750 revenue?",
+    "Which of the 3 verified parts should we fast-track first?",
+    "Which parts among 0 new-source NSNs still need sourceability research?",
+    "Which parts need TSR or no-bid prep given 0 sole-source NSNs?",
+    "With 4 of 5 suppliers active, where is outreach fatigue a concern?",
+    "Is 100% evidence coverage the minimum threshold for the next gate?",
+    "Who owns the next review checkpoint for this High-confidence Pursue case?"
+  ],
+  "programId": null,
+  "digitalProspect": {
+    "opportunityGateAId": "REQ-US-DEF-2026-EXAMPLE",
+    "title": "EXAMPLE Digital Prospectus - Example Defense Client",
+    "generatedBy": "Cursor AI Agent (Digital Prospectus)",
+    "isExample": true,
+    "humanReviewQuestions": [
+      "Is Strategic Factor 7 justified for this Pursue-band opportunity?",
+      "Is supplier risk acceptable with 4 of 5 suppliers active and 100% evidence coverage?",
+      "Are revenue $48,750 and GP $9,750 assumptions still valid?",
+      "Are B&P hours 6 aligned with expected return on $48,750 revenue?",
+      "Which of the 3 verified parts should we fast-track first?",
+      "Which parts among 0 new-source NSNs still need sourceability research?",
+      "Which parts need TSR or no-bid prep given 0 sole-source NSNs?",
+      "With 4 of 5 suppliers active, where is outreach fatigue a concern?",
+      "Is 100% evidence coverage the minimum threshold for the next gate?",
+      "Who owns the next review checkpoint for this High-confidence Pursue case?"
+    ]
+  }
+}

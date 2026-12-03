@@ -1,0 +1,65 @@
+{
+  "Business Unit": "Defense Programs (EXAMPLE)",
+  "Client": "Example Defense Client",
+  "Bidding Company": "Example Prime Contractor LLC",
+  "Contact": "buyer@example.com",
+  "Parts Estimation": "3 line items - full NSN+PN list in NSN Part Number Extract",
+  "Part Number": "",
+  "Description": "",
+  "Opportunity Description": "EXAMPLE RFQ for 3 test/support parts, firm-fixed-price, Small Business set-aside",
+  "Quantity": "5",
+  "Proj. Due Date": "2026-12-04",
+  "Proj. Due Time": "14:00 ET",
+  "Est. REV ($)": "",
+  "Est. GP ($)": "",
+  "Project Length": "120 days ARO",
+  "B&P Hours": "",
+  "One Time": "Yes",
+  "Programmatic": "No",
+  "Proposal Required": "No",
+  "Bid Before": "",
+  "Won Before": "",
+  "RFQ Number": "REQ-US-DEF-2026-EXAMPLE",
+  "Strategic Factor": "7",
+  "Risk Factor": "4",
+  "Why?": "Repeat part family with known suppliers on bench (EXAMPLE)",
+  "Opportunity Notes": "EXAMPLE DATA. Source inspection and CoC required. Delivery stated in days, so Proj. Due Date is the quote due date only.",
+  "NSN Part Number Extract": {
+    "nsn_part_number_pairs": [
+      {
+        "nsn": "0000-00-000-0001",
+        "part_number": "EX-76001-A",
+        "quantity": "5"
+      },
+      {
+        "nsn": "0000-00-000-0002",
+        "part_number": "EX-76002-B",
+        "quantity": "5"
+      },
+      {
+        "nsn": "0000-00-000-0003",
+        "part_number": "EX-11402-C",
+        "quantity": "10"
+      }
+    ],
+    "nsns": [
+      "0000-00-000-0001",
+      "0000-00-000-0002",
+      "0000-00-000-0003"
+    ],
+    "part_numbers": [
+      "EX-76001-A",
+      "EX-76002-B",
+      "EX-11402-C"
+    ]
+  },
+  "evidenceMap": {
+    "Client": "client_requirement.EXAMPLE.txt line 3",
+    "RFQ Number": "client_requirement.EXAMPLE.txt line 2",
+    "Proj. Due Date": "client_requirement.EXAMPLE.txt line 7",
+    "Contact": "client_requirement.EXAMPLE.txt line 4",
+    "NSN Part Number Extract": "client_requirement.EXAMPLE.txt lines 11-13",
+    "Project Length": "client_requirement.EXAMPLE.txt line 8"
+  },
+  "summary": "EXAMPLE: 3-line Client Requirement extracted; all NSN/PN/qty pairs captured with evidence."
+}

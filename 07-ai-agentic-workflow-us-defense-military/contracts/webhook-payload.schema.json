@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/contracts/webhook-payload.schema.json",
+  "title": "Inbound webhook payloads",
+  "description": "Two webhooks. (1) Client -> Digital Prospectus agent: only an opportunity id is required; the agent loads every NSN pair itself through the Client MCP tool get_opportunity_nsn_pairs (IDs, not data). (2) Backend -> AI agent wake-up nudge: signed with HMAC-SHA256 in X-Client-Signature; carries no business data.",
+  "oneOf": [
+    {
+      "title": "DigitalProspectusRequest",
+      "type": "object",
+      "required": [
+        "opportunityGateAId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "opportunityGateAId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "issueId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "clientJobRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional existing build to reuse if it already succeeded"
+        },
+        "nsn_part_number_pairs": {
+          "type": "array",
+          "description": "Optional and ignored by the agent; pairs are always reloaded from the MCP",
+          "items": {
+            "type": "object",
+            "required": [
+              "nsn",
+              "part_number",
+              "quantity"
+            ],
+            "properties": {
+              "nsn": {
+                "type": "string",
+                "description": "NSN = FSC + NIIN, e.g. 0000-00-000-0001"
+              },
+              "part_number": {
+                "type": "string",
+                "description": "Leading 'PN:' is stripped by the backend"
+              },
+              "quantity": {
+                "type": "string",
+                "description": "Empty string when the row has no quantity"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "JobsWaitingNudge",
+      "type": "object",
+      "required": [
+        "event",
+        "jobId",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "event": {
+          "const": "jobs_waiting"
+        },
+        "jobId": {
+          "type": "integer"
+        },
+        "type": {
+          "enum": [
+            "extract",
+            "prospectus"
+          ]
+        }
+      }
+    }
+  ]
+}
