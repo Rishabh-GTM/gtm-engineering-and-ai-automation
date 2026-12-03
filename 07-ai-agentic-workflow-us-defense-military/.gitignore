@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Node / Vite
+node_modules/
+dist/
+# Local runtime data and secrets (only .env.example files are committed)
+.env
+.env.*
+!.env.example
+backend/storage/
+*.log
+.DS_Store
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
