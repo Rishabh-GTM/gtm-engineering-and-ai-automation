@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@theme {
+  --color-primary: #7E37F4;
+  --color-primary-deep: #5B21B6;
+  --color-primary-tint: #F5F0FF;
+  --color-primary-tint-2: #EBDDFE;
+  --color-bg: #FAF9FE;
+  --color-surface: #FFFFFF;
+  --color-border: #E9E5F2;
+  --color-text: #17132A;
+  --color-muted: #6A6580;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, sans-serif;
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --shadow-soft: 0 1px 2px rgb(23 19 42 / .06), 0 8px 24px rgb(126 55 244 / .08);
+}
+html, body, #root { height: 100%; }
+body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.tabular { font-variant-numeric: tabular-nums; }
+@keyframes fadein { from { opacity: 0; transform: translateY(2px) } to { opacity: 1 } }
+.fade-in { animation: fadein 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -36,3 +36,6 @@ node_modules/
 .DS_Store
 .idea/
 .vscode/
+
+# Exception: sample workbook required by the folder 06 API tests
+!06-deployment-of-ai-agents-for-supplier-matchmaking/api/test/fixtures/*.xlsx

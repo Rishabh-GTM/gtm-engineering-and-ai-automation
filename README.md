@@ -1,6 +1,6 @@
 # GTM Engineering and AI Automation
 
-The GTM engineering systems I built to find, qualify and book meetings with US buyers. The headline is **signal-based list building**: I catch buying signals as they happen, enrich the account, score it on fit and intent, and route it to the right rep with a speed-to-lead SLA in **Salesforce / HubSpot**. Around it sit a self-hosted Google Maps lead engine, compliance-gated outbound, a free AI visibility check that brings in inbound leads, and a team of AI agents plus Claude Code that ran the whole pipeline with human approval gates.
+The GTM engineering systems I built to find, qualify and book meetings with US buyers. The headline is **signal-based list building**: I catch buying signals as they happen, enrich the account, score it on fit and intent, and route it to the right rep with a speed-to-lead SLA in **Salesforce / HubSpot**. Around it sit a self-hosted Google Maps lead engine, compliance-gated outbound, a free AI visibility check that brings in inbound leads, and a team of AI agents plus Claude Code that ran the whole pipeline with human approval gates. A sixth folder is a separate platform: an agentic supplier-matchmaking workflow for contractors and manufacturers.
 
 **Industries:** SaaS, hiring and staffing agencies, medical, pharmaceuticals, manufacturing, low-code / no-code, marketing agencies, and especially cybersecurity.
 
@@ -33,9 +33,10 @@ flowchart LR
 | [03-outbound-crm-automation](03-outbound-crm-automation/) | Gates every lead (CAN-SPAM, TCPA, suppression, approval), loads campaigns, routes replies, logs every touch to the CRM | Instantly, HeyReach, Twilio, Apps Script, Salesforce, HubSpot |
 | [04-ai-visibility-check](04-ai-visibility-check/) | A free AI visibility check used as an inbound lead magnet; every submit lands in a Google Sheet, a Gmail alert and the inbound router | FastAPI, Gemini, Google Apps Script, Sheets, Gmail, Vercel |
 | [05-ai-agents-and-skills](05-ai-agents-and-skills/) | The operating layer: agent roles, approval gates, credit caps, saved skills, routines and how I used Claude Code | AI agents, Claude Code, MCP, Python |
+| [06-deployment-of-ai-agents-for-supplier-matchmaking](06-deployment-of-ai-agents-for-supplier-matchmaking/) | Agentic platform that matches manufacturers to contractors: six webhook desks, two sub-agents, human approval gates; includes the portfolio site | Node, Express, React, Vite, TypeScript, local DB / Supabase, webhooks |
 
 ## How this repo is organised
-- Folders are numbered in pipeline order. Start with `01`, the core of the work. The others feed it (02, 04), act on its output (03) or run it (05).
+- Folders are numbered in pipeline order. Start with `01`, the core of the work. The others feed it (02, 04), act on its output (03) or run it (05). `06` is a separate platform: supplier matchmaking for contractors and manufacturers.
 - Each folder is a self-contained project with its own README in the same order: summary, diagram, What it does, How it works, Tech stack, Run it, Folder structure, Design decisions.
 - Each concept is explained in one place, and other folders link to it:
 
@@ -46,7 +47,8 @@ flowchart LR
   | Compliance gates | 03 |
   | Apps Script lead capture | 04 |
   | Agents and Claude Code | 05 |
-- Each folder keeps its own `requirements.txt`, `requirements-dev.txt` and `.env.example` (placeholders only). One MIT `LICENSE` and one `.gitignore` at the root cover everything.
+  | Supplier matchmaking agents | 06 |
+- Each of folders 01–05 keeps its own `requirements.txt`, `requirements-dev.txt` and `.env.example` (placeholders only). One MIT `LICENSE` at the root covers folders 01–05. Folder 06 is a Node project with its own `.env.example` and an All-rights-reserved notice in that folder. One root `.gitignore` covers the repo.
 
 ## Tech stack
 | Area | Tools |
@@ -58,6 +60,7 @@ flowchart LR
 | Outbound | Instantly, HeyReach, Twilio (opt-in SMS), Gmail / Outlook, Google Apps Script |
 | Inbound | FastAPI, Gemini, Google Apps Script, Google Sheets, Gmail, Vercel |
 | AI operations | AI agents with approval gates, Claude Code, MCP servers |
+| Supplier matchmaking platform | Node, Express, React, Vite, TypeScript, local JSON database or Supabase / Postgres, webhook desks |
 | Languages and testing | Python 3.10+, JavaScript (Apps Script), pytest, Node test runner |
 
 ## Run the tests
@@ -69,4 +72,4 @@ make test           # or: scripts/test-all.sh
 Each folder's README also shows how to run that project on its own.
 
 ## License
-MIT. See [LICENSE](LICENSE).
+Folders 01–05 are MIT. See [LICENSE](LICENSE). Folder 06 ([Deployment of AI agents for supplier matchmaking](06-deployment-of-ai-agents-for-supplier-matchmaking/)) is All rights reserved, view only; see that folder's `LICENSE`.

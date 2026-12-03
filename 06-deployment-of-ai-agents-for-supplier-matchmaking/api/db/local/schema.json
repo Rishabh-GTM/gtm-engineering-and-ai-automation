@@ -1,0 +1,9 @@
+{
+  "store": "JSON file (data/local-db.json), created automatically on first run",
+  "version": 1,
+  "tables": {
+    "Requests": ["request_id", "case_id", "agent_code", "submitted_at", "submitted_by", "inputs_json", "parent_request_id", "status"],
+    "Results": ["request_id", "agent_code", "status", "outcome", "summary", "next_step", "needs_approval", "approval_state", "output_link", "error_message", "updated_at", "sub_agent_steps"]
+  },
+  "migrations": "Rows are plain objects: new columns need no migration. To move to Postgres, run db/supabase/migrations/001_init.sql and set DB_PROVIDER=supabase."
+}

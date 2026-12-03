@@ -1,0 +1,33 @@
+{
+  "id": "product-book-creator",
+  "name": "Product Book Creator",
+  "stage": "Stage 0 \u00b7 Product Book stage",
+  "role": "Builds one Product Book per trending feature from onboarded suppliers only and sets LIVE / WAITING status.",
+  "trigger": "Webhook POST from the API (one URL and key per agent, set in env)",
+  "inputs": [
+    "supplier_name (onboarded)",
+    "products",
+    "brochure_url"
+  ],
+  "outputs": [
+    "ProductBooks, Catalogue and Trends sheets",
+    "Customer booklet (PDF)"
+  ],
+  "outcomes": [
+    "Book LIVE",
+    "Book Waiting"
+  ],
+  "approval_gate": "Human approves the booklet before it is shared with a client.",
+  "skills": [
+    "product-book-status",
+    "evidence-labelling"
+  ],
+  "hands_off_to": "#1 Opportunity Finder (LIVE lines only)",
+  "hard_rules": [
+    "Prepares, never sends or closes: humans decide",
+    "Never invents names, contacts, prices or certificates",
+    "Every claim carries a source link, else it is labelled Hypothetical",
+    "Writes only its own files; does not do another agent's job"
+  ],
+  "result_contract": "Writes one result row to the store (local DB, Supabase or optional sheet): request_id, agent_code, status, outcome, summary, next_step, needs_approval, output_link"
+}

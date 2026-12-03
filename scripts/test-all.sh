@@ -8,8 +8,16 @@ status=0
 for dir in 0*-*/; do
   name="${dir%/}"
   printf '\n== %s\n' "$name"
-  if ! (cd "$name" && python -m pytest -q); then
-    status=1
+  if [ -f "$name/api/package.json" ]; then
+    if ! (cd "$name/api" && npm test); then
+      status=1
+    fi
+  elif [ -d "$name/tests" ] || [ -f "$name/pyproject.toml" ]; then
+    if ! (cd "$name" && python -m pytest -q); then
+      status=1
+    fi
+  else
+    printf 'skip (no test runner)\n'
   fi
 done
 exit "$status"

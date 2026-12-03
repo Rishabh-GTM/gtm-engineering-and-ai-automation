@@ -1,0 +1,36 @@
+{
+  "id": "supplier-qualification",
+  "name": "Supplier Qualification & Onboarding",
+  "stage": "Stage 0 \u00b7 Product Book stage",
+  "role": "Scores the supplier bench and prepares everything a human needs for the vetting meeting.",
+  "trigger": "Webhook POST from the API (one URL and key per agent, set in env)",
+  "inputs": [
+    "supplier_name",
+    "category",
+    "brochure_url (optional)",
+    "countries_served"
+  ],
+  "outputs": [
+    "Qualification sheet (guide score /100, recommendation, reason)",
+    "Supplier list with codes and certifications (with source)",
+    "Onboarding status"
+  ],
+  "outcomes": [
+    "Onboard",
+    "Hold",
+    "Drop"
+  ],
+  "approval_gate": "Human confirms 'Onboard' after the vetting meeting; the agent never contacts a supplier.",
+  "skills": [
+    "supplier-scoring",
+    "evidence-labelling"
+  ],
+  "hands_off_to": "Product Book Creator",
+  "hard_rules": [
+    "Prepares, never sends or closes: humans decide",
+    "Never invents names, contacts, prices or certificates",
+    "Every claim carries a source link, else it is labelled Hypothetical",
+    "Writes only its own files; does not do another agent's job"
+  ],
+  "result_contract": "Writes one result row to the store (local DB, Supabase or optional sheet): request_id, agent_code, status, outcome, summary, next_step, needs_approval, output_link"
+}

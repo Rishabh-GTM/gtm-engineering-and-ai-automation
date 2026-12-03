@@ -1,0 +1,32 @@
+{
+  "id": "deal-desk",
+  "name": "#4 Deal Desk",
+  "stage": "Stage 4",
+  "role": "Drafts one commercial outline per account after a human-recorded soft yes.",
+  "trigger": "Webhook POST from the API (one URL and key per agent, set in env)",
+  "inputs": [
+    "account",
+    "product",
+    "soft_yes_note",
+    "soft_yes_confirmed (must be true)"
+  ],
+  "outputs": [
+    "Outlines workbook: Summary, Outlines, Open_Questions"
+  ],
+  "outcomes": [
+    "Deal outline awaiting human close"
+  ],
+  "approval_gate": "Human negotiates, signs and closes. The agent only prepares the outline.",
+  "skills": [
+    "deal-outline",
+    "evidence-labelling"
+  ],
+  "hands_off_to": "Human close",
+  "hard_rules": [
+    "Prepares, never sends or closes: humans decide",
+    "Never invents names, contacts, prices or certificates",
+    "Every claim carries a source link, else it is labelled Hypothetical",
+    "Writes only its own files; does not do another agent's job"
+  ],
+  "result_contract": "Writes one result row to the store (local DB, Supabase or optional sheet): request_id, agent_code, status, outcome, summary, next_step, needs_approval, output_link"
+}

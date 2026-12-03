@@ -1,0 +1,31 @@
+import { request } from './client';
+import type { Agent, Approval, Artifact, AuditEvent, Guardrails, Health, LearningItem, Me, Page, ResultBlock, Run, Schedule, Workspace } from '@/types';
+
+export const api = {
+  health: () => request<Health>('GET', '/health'),
+  me: () => request<Me>('GET', '/me'),
+  workspaces: () => request<Workspace[]>('GET', '/workspaces'),
+  workspace: (id: string) => request<Workspace>('GET', `/workspaces/${id}`),
+  updateWorkspace: (id: string, patch: Partial<Workspace>) => request<Workspace>('PATCH', `/workspaces/${id}`, patch),
+  agents: (wsId: string) => request<Agent[]>('GET', `/workspaces/${wsId}/agents`),
+  setAgentStatus: (wsId: string, agentId: string, status: Agent['status']) => request<Agent>('PATCH', `/workspaces/${wsId}/agents/${agentId}`, { status }),
+  createRun: (b: { workspaceId: string; agentId: string; missionId: string; inputs: Record<string, unknown>; guardrails: Guardrails }) => request<Run>('POST', '/runs', b),
+  runs: (q: { workspaceId: string; status?: string; agentId?: string; cursor?: string }) => request<Page<Run>>('GET', '/runs', undefined, q),
+  run: (id: string) => request<Run>('GET', `/runs/${id}`),
+  approvePlan: (id: string, selectedTargetIds: string[]) => request<Run>('POST', `/runs/${id}/plan/approve`, { selectedTargetIds }),
+  rejectPlan: (id: string, reason: string) => request<Run>('POST', `/runs/${id}/plan/reject`, { reason }),
+  cancelRun: (id: string) => request<Run>('POST', `/runs/${id}/cancel`),
+  retryRun: (id: string) => request<Run>('POST', `/runs/${id}/retry`),
+  approvals: (q: { workspaceId: string; status?: string }) => request<Approval[]>('GET', '/approvals', undefined, q),
+  decide: (id: string, b: { decision: 'approve' | 'reject' | 'request_changes'; note?: string; editedContent?: string }) => request<Approval>('POST', `/approvals/${id}/decision`, b),
+  artifact: (id: string) => request<Artifact>('GET', `/artifacts/${id}`),
+  schedules: (workspaceId: string) => request<Schedule[]>('GET', '/schedules', undefined, { workspaceId }),
+  createSchedule: (s: Omit<Schedule, 'id' | 'nextRunAt'>) => request<Schedule>('POST', '/schedules', s),
+  updateSchedule: (id: string, patch: Partial<Schedule>) => request<Schedule>('PATCH', `/schedules/${id}`, patch),
+  deleteSchedule: (id: string) => request<void>('DELETE', `/schedules/${id}`),
+  runScheduleNow: (id: string) => request<Run>('POST', `/schedules/${id}/run-now`),
+  results: (q: { workspaceId: string; agentId?: string; from?: string; to?: string }) => request<ResultBlock[]>('GET', '/results', undefined, q),
+  learningFeed: (workspaceId: string) => request<LearningItem[]>('GET', '/learning-feed', undefined, { workspaceId }),
+  audit: (q: { workspaceId: string; cursor?: string }) => request<Page<AuditEvent>>('GET', '/audit', undefined, q),
+  resetDemo: () => request<{ ok: true }>('POST', '/__mock/reset'),
+};

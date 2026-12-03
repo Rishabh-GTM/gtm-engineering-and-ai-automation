@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+secrets/
+logs/
+data/
+files/
+*.log
+.DS_Store
+
+# Keep the sample workbook used by API tests (the repo-root gitignore blocks *.xlsx)
+!api/test/fixtures/
+!api/test/fixtures/*.xlsx
+
+# Test run logs written by npm test
+api/test/last-*.txt
