@@ -12,7 +12,7 @@ The six desks are exactly the ones in the workflow: Supplier Qualification, Prod
 4. Copy the file `.env.example` to a new file called `.env` (in Finder: duplicate it and rename it; files starting with a dot may be hidden, press Cmd+Shift+. to show them).
 5. Open `.env` in any text editor. Set `APP_PASSWORD=` to a password you choose (at least 8 characters). Optional: with no `.env` at all the app still starts in test mode with the demo password `demo-password`. Leave everything else as it is. `WEBHOOK_MODE=mock` and `SHEET_MODE=mock` mean test mode.
 6. In Terminal type `npm start` and press Enter.
-7. Open http://localhost:3000 in your browser. Pick your name, enter the password.
+7. Open http://localhost:3000 in your browser. Choose Approver A or Approver B, enter the password (`demo-password` if you left APP_PASSWORD empty).
 8. Submit a supplier. A pretend desk answers in a few seconds. Tips: put the word HOLD or DROP in the supplier name to see those outcomes, FAILAGENT to see an agent error, WEBHOOKFAIL to see a failed send, SLOW to see a desk that never answers.
 
 To run the automatic checks: `npm test` (takes about 10 seconds, prints PASS or FAIL per check).

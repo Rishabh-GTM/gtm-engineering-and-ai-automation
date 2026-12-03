@@ -35,6 +35,10 @@ flowchart LR
 | [05-ai-agents-and-skills](05-ai-agents-and-skills/) | The operating layer: agent roles, approval gates, credit caps, saved skills, routines and how I used Claude Code | AI agents, Claude Code, MCP, Python |
 | [06-deployment-of-ai-agents-for-supplier-matchmaking](06-deployment-of-ai-agents-for-supplier-matchmaking/) | Agentic platform that matches manufacturers to contractors: six webhook desks, two sub-agents, human approval gates; includes the portfolio site | Node, Express, React, Vite, TypeScript, local DB / Supabase, webhooks |
 
+
+## 06 — Supplier matchmaking platform
+Enterprise-level **agentic supplier matchmaking** for contractors and manufacturers, with the **backend and frontend built from scratch**. **8 agents in the live pipeline (6 webhook desks + 2 sub-agents)**. Human approval gates between every stage, one webhook per desk, a local database out of the box (or your own Postgres / Supabase), and pluggable contact data. Clone the folder, run the demo, and click through the pipeline: see [06-deployment-of-ai-agents-for-supplier-matchmaking](06-deployment-of-ai-agents-for-supplier-matchmaking/).
+
 ## How this repo is organised
 - Folders are numbered in pipeline order. Start with `01`, the core of the work. The others feed it (02, 04), act on its output (03) or run it (05). `06` is a separate platform: supplier matchmaking for contractors and manufacturers.
 - Each folder is a self-contained project with its own README in the same order: summary, diagram, What it does, How it works, Tech stack, Run it, Folder structure, Design decisions.

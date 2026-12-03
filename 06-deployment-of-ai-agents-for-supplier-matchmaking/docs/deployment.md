@@ -1,12 +1,19 @@
-# How you could deploy it
+# Run it, then optionally host it
 
-This repo runs locally out of the box and is not deployed anywhere. `api/railway.json` and `web/console/vercel.json` are optional references if you want to host it yourself. Railway, Vercel and Supabase are examples; any Node host, static host and Postgres work.
+The default path is a local demo: mock desks, a file-based database, a mock contact provider, and no Google Sheet. Follow the [folder README](../README.md) for the click-through walkthrough (`npm start`, then `npm run seed`, then open http://localhost:3000).
+
+`api/railway.json` and `web/console/vercel.json` are optional configs if you later want to host it yourself. Railway, Vercel and Supabase are examples; any Node host, static host and Postgres work.
 
 ## 1. Run locally (default)
 ```
-cd api && npm install && npm start
+cd api
+cp .env.example .env
+npm install
+npm start
 ```
-Mock agents, local database (`api/data/local-db.json`), mock contact data. Nothing else to install or sign up for.
+In another terminal: `npm run seed`. Then open http://localhost:3000 and sign in as `Approver A` with password `demo-password`.
+
+This uses `WEBHOOK_MODE=mock`, `DB_PROVIDER=local`, `CONTACT_PROVIDER=mock` and `SHEET_MODE=db` (the local database; the Google Sheet bridge stays off). Data lives in `api/data/local-db.json`.
 
 ## 2. Use your own database: Supabase or any Postgres
 1. Create a project (Supabase, or any Postgres exposed through PostgREST).

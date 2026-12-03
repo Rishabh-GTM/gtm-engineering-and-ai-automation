@@ -9,7 +9,8 @@
     "test": "node test/run-tests.js && node test/research-tests.js && node test/details-tests.js && node test/crlock-tests.js && node test/crpanel-tests.js && node test/storage-provider-tests.js",
     "test:e2e": "node test/e2e.js",
     "test:all": "node test/run-tests.js && node test/research-tests.js && node test/details-tests.js && node test/e2e.js",
-    "research": "node tools/research.js"
+    "research": "node tools/research.js",
+    "seed": "node tools/seed-demo.js"
   },
   "engines": {
     "node": ">=20"

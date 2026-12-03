@@ -4,4 +4,4 @@
 - All client, supplier and people names are removed; sample data uses placeholders.
 - Storage defaults to a local JSON-file database; Supabase is an optional adapter and the Google Sheet bridge is optional.
 - Contact data defaults to a mock adapter; Snov.io is the one working vendor adapter, the others are stubs.
-- This is a reference build and is not deployed.
+- Run the local demo from the folder README (`npm start`, `npm run seed`, open http://localhost:3000).

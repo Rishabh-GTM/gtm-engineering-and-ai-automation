@@ -309,5 +309,5 @@ if (require.main === module) {
   const port = Number(process.env.PORT) || 3000, host = process.env.HOST || '127.0.0.1';
   ctx.sheet.ping().then(() => ctx.audit.log('startup', { detail: `Sheet ok (${ctx.sheet.mode}). Webhook mode: ${ctx.sender.mode}.` })).catch((e) => ctx.audit.log('sheet_error', { detail: scrub(e.message) }));
   ctx.core.start();
-  ctx.app.listen(port, host, () => console.log(`\nSupplier Matchmaking backend running: http://${host === '127.0.0.1' ? 'localhost' : host}:${port}  (webhook mode: ${ctx.sender.mode}, storage: ${ctx.sheet.mode})\n` + (process.env.APP_PASSWORD ? '' : '  Demo sign-in: any name, password demo-password (set APP_PASSWORD in .env to change)\n')));
+  ctx.app.listen(port, host, () => console.log(`\nSupplier Matchmaking backend running: http://${host === '127.0.0.1' ? 'localhost' : host}:${port}  (webhook mode: ${ctx.sender.mode}, storage: ${ctx.sheet.mode})\n` + (process.env.APP_PASSWORD ? '' : '  Demo sign-in: Approver A or Approver B, password demo-password (set APP_PASSWORD in .env to change)\n')));
 }
